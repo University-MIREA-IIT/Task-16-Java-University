@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+</head>
+    <body>
+        <h1>Добро пожаловать, <span th:text="${username}">Пользователь</span></h1>
+    </body>
+
+    <h2>Оставить отзыв</h2>
+    <form th:action="@{/home}" method="post">
+        <input type="hidden" name="formType" value="review"/>
+        <textarea name="review" required></textarea><br/>
+        <button type="submit">Отправить</button>
+    </form>
+    <ul th:if="${reviews != null}" th:each="review : ${reviews}">
+        <li th:text="${review}"></li>
+    </ul>
+</html>
